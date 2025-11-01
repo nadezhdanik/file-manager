@@ -1,5 +1,5 @@
 import { printDir } from "./utils/printDir.js";
-import { init } from "./core/init.js";
+import { initApp } from "./core/initApp.js";
 
 const prefix = "--username=";
 let username = "Guest";
@@ -13,4 +13,4 @@ if (args.length && args[0].startsWith(prefix)) {
 console.log(`Welcome to the File Manager, ${username}!`);
 printDir();
 
-init(username);
+initApp(username);
