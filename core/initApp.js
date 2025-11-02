@@ -7,6 +7,7 @@ import { cd } from "../commands/nwd/cd.js";
 import { ls } from "../commands/nwd/ls.js";
 import { cat } from "../commands/fs/cat.js";
 import { add } from "../commands/fs/add.js";
+import { mkdir } from "../commands/fs/mkdir.js";
 
 export const initApp = async (username) => {
   const rl = readline.createInterface({ input, output });
@@ -51,6 +52,10 @@ export const initApp = async (username) => {
         break;
       case "add":
         await add(args[0]);
+        printDir();
+        break;
+      case "mkdir":
+        await mkdir(args[0]);
         printDir();
         break;
       default:
