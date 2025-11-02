@@ -1,4 +1,6 @@
-import { printDir } from "./utils/printDir.js";
+import { printDir } from "./utils/homeDir.js";
+import { homedir } from "node:os";
+
 import { initApp } from "./core/initApp.js";
 
 const prefix = "--username=";
@@ -11,6 +13,7 @@ if (args.length && args[0].startsWith(prefix)) {
 }
 
 console.log(`Welcome to the File Manager, ${username}!`);
+process.chdir(homedir());
 printDir();
 
 initApp(username);
