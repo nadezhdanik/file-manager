@@ -6,6 +6,7 @@ import { add } from "../commands/fs/add.js";
 import { mkdir } from "../commands/fs/mkdir.js";
 import { rn } from "./fs/rn.js";
 import { cp } from "./fs/cp.js";
+import { mv } from "./fs/mv.js";
 
 export const commands = {
   up: { func: up, args: 0 },
@@ -16,4 +17,5 @@ export const commands = {
   mkdir: { func: mkdir, args: 1 },
   rn: { func: rn, args: 2 },
   cp: { func: cp, args: 2 },
+  mv: { func: mv, args: 2 },
 };

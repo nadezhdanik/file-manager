@@ -25,6 +25,7 @@ export const runAppLoop = async (rl, username) => {
 
     if (!cmdEntry || args.length !== cmdEntry.args) {
       console.log("Invalid input");
+      printDir();
       continue;
     }
 
