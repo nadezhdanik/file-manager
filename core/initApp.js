@@ -2,9 +2,9 @@ import readline from "node:readline/promises";
 import { stdin as input, stdout as output } from "node:process";
 import { exitApp } from "./exitApp.js";
 import { printDir } from "./printDir.js";
-import { up } from "../commands/up.js";
-import { cd } from "../commands/cd.js";
-import { ls } from "../commands/ls.js";
+import { up } from "../commands/nwd/up.js";
+import { cd } from "../commands/nwd/cd.js";
+import { ls } from "../commands/nwd/ls.js";
 
 export const initApp = async (username) => {
   const rl = readline.createInterface({ input, output });

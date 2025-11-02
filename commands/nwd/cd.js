@@ -18,6 +18,6 @@ export const cd = async (target) => {
 
     process.chdir(newPath);
   } catch {
-    console.log("Invalid input");
+    console.log("Operation failed");
   }
 };
