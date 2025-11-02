@@ -8,6 +8,7 @@ import { rn } from "./fs/rn.js";
 import { cp } from "./fs/cp.js";
 import { mv } from "./fs/mv.js";
 import { rm } from "./fs/rm.js";
+import { osCommand } from "./os/os.js";
 
 export const commands = {
   up: { func: up, args: 0 },
@@ -20,4 +21,5 @@ export const commands = {
   cp: { func: cp, args: 2 },
   mv: { func: mv, args: 2 },
   rm: { func: rm, args: 1 },
+  os: { func: osCommand, args: 1 },
 };
