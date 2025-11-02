@@ -4,6 +4,7 @@ import { exitApp } from "./exitApp.js";
 import { printDir } from "./printDir.js";
 import { up } from "../commands/up.js";
 import { cd } from "../commands/cd.js";
+import { ls } from "../commands/ls.js";
 
 export const initApp = async (username) => {
   const rl = readline.createInterface({ input, output });
@@ -33,6 +34,10 @@ export const initApp = async (username) => {
         break;
       case "cd":
         await cd(args[0]);
+        printDir();
+        break;
+      case "ls":
+        await ls();
         printDir();
         break;
       case ".exit":
