@@ -1,6 +1,8 @@
 import readline from "node:readline/promises";
 import { stdin as input, stdout as output } from "node:process";
 import { exitApp } from "./exitApp.js";
+import { printDir } from "./printDir.js";
+import { up } from "../commands/up.js";
 
 export const initApp = async (username) => {
   const rl = readline.createInterface({ input, output });
@@ -11,15 +13,28 @@ export const initApp = async (username) => {
   });
 
   while (true) {
-    let command;
+    let input;
     try {
-      command = await rl.question("> ");
+      input = await rl.question("> ");
     } catch (err) {
       exitApp(rl, username);
     }
 
-    if (command.trim() === ".exit") {
-      exitApp(rl, username);
+    const trimmedInput = input.trim();
+    if (!trimmedInput) continue;
+
+    const [command, ...args] = trimmedInput.split(/\s+/);
+
+    switch (command) {
+      case "up":
+        up();
+        printDir();
+        break;
+      case ".exit":
+        exitApp(rl, username);
+        break;
+      default:
+        console.log("Invalid input");
     }
   }
 };
