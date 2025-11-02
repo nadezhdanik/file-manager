@@ -5,6 +5,7 @@ import { printDir } from "./printDir.js";
 import { up } from "../commands/nwd/up.js";
 import { cd } from "../commands/nwd/cd.js";
 import { ls } from "../commands/nwd/ls.js";
+import { cat } from "../commands/fs/cat.js";
 
 export const initApp = async (username) => {
   const rl = readline.createInterface({ input, output });
@@ -28,6 +29,9 @@ export const initApp = async (username) => {
     const [command, ...args] = trimmedInput.split(/\s+/);
 
     switch (command) {
+      case ".exit":
+        exitApp(rl, username);
+        break;
       case "up":
         await up();
         printDir();
@@ -40,8 +44,9 @@ export const initApp = async (username) => {
         await ls();
         printDir();
         break;
-      case ".exit":
-        exitApp(rl, username);
+      case "cat":
+        await cat(args[0]);
+        printDir();
         break;
       default:
         console.log("Invalid input");
