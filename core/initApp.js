@@ -33,7 +33,7 @@ export const initApp = async (username) => {
         exitApp(rl, username);
         break;
       case "up":
-        await up();
+        await up(args[0]);
         printDir();
         break;
       case "cd":
@@ -41,7 +41,7 @@ export const initApp = async (username) => {
         printDir();
         break;
       case "ls":
-        await ls();
+        await ls(args[0]);
         printDir();
         break;
       case "cat":

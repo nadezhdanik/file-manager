@@ -1,7 +1,12 @@
 import fs from "node:fs/promises";
 
-export const ls = async () => {
+export const ls = async (arg) => {
   try {
+    if (arg) {
+      console.log("Invalid input");
+      return;
+    }
+
     const entries = await fs.readdir(process.cwd(), { withFileTypes: true });
 
     const folders = [];

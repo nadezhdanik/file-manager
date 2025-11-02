@@ -1,7 +1,12 @@
 import path from "node:path";
 
-export const up = async () => {
+export const up = async (arg) => {
   try {
+    if (arg) {
+      console.log("Invalid input");
+      return;
+    }
+
     const root = path.parse(process.cwd()).root;
     const current = process.cwd();
 

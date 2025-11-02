@@ -3,7 +3,10 @@ import fs from "node:fs/promises";
 
 export const cd = async (target) => {
   try {
-    if (!target) throw new Error();
+    if (!target) {
+      console.log("Invalid input");
+      return;
+    }
 
     const current = process.cwd();
     const root = path.parse(current).root;
