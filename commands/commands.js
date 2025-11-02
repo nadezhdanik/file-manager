@@ -4,6 +4,7 @@ import { ls } from "../commands/nwd/ls.js";
 import { cat } from "../commands/fs/cat.js";
 import { add } from "../commands/fs/add.js";
 import { mkdir } from "../commands/fs/mkdir.js";
+import { rn } from "./fs/rn.js";
 
 export const commands = {
   up: { func: up, args: 0 },
@@ -12,4 +13,5 @@ export const commands = {
   cat: { func: cat, args: 1 },
   add: { func: add, args: 1 },
   mkdir: { func: mkdir, args: 1 },
+  rn: { func: rn, args: 2 },
 };
